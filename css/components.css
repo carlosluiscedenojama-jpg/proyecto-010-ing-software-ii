@@ -285,6 +285,26 @@
       box-shadow: 0 8px 25px rgba(21,157,180,.23);
     }
 
+    .calculator-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .calculate.clear {
+      width: auto;
+      padding: 15px 22px;
+      border: 1px solid var(--border);
+      background: #eff9fa;
+      color: #3a6570;
+    }
+
+    .calculate.clear:hover {
+      filter: none;
+      background: #e2f4f6;
+      box-shadow: 0 7px 18px rgba(21,157,180,.14);
+    }
+
     .result-box {
       display: none;
       margin-top: 22px;
@@ -312,6 +332,72 @@
     }
 
     .error { color: #d95353 !important; }
+
+    .history {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .history[hidden] { display: none; }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .history-head h3 {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .link-button {
+      padding: 4px 6px;
+      border: none;
+      border-radius: 6px;
+      background: none;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .link-button:hover { color: var(--primary); }
+
+    .history ol {
+      display: grid;
+      gap: 6px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .history li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f6fcfd;
+      font-size: 13px;
+    }
+
+    .history li span {
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .history li strong {
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
 
     
 /* EVENTO TECNOLÓGICO */

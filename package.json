@@ -1,0 +1,10 @@
+{
+  "name": "proyecto-010-ing-software-ii",
+  "version": "2.2.0",
+  "private": true,
+  "description": "Proyecto 010 evolucionado en cinco versiones para la Guía Práctica 4 de Ingeniería de Software II",
+  "scripts": {
+    "test": "node tests/run-tests.mjs",
+    "serve": "node tests/server.mjs 8123"
+  }
+}

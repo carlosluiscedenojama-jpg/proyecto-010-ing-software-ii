@@ -42,6 +42,8 @@
       .shortcuts { grid-template-columns: repeat(2, 1fr); }
       .panel { padding: 20px; }
       .inputs { grid-template-columns: 1fr; }
+      .calculator-actions { grid-template-columns: 1fr; }
+      .calculate.clear { width: 100%; }
       .operations { gap: 7px; }
       .operation { font-size: 17px; }
       .section-title h2 { font-size: 26px; }

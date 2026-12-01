@@ -256,14 +256,27 @@
           </button>
         </div>
 
-        <button class="calculate" id="calcular" type="button">
-          CALCULAR RESULTADO →
-        </button>
+        <div class="calculator-actions">
+          <button class="calculate" id="calcular" type="button">
+            CALCULAR RESULTADO →
+          </button>
+          <button class="calculate clear" id="limpiar" type="button">
+            LIMPIAR
+          </button>
+        </div>
 
         <div class="result-box" id="resultado" aria-live="polite">
           <small id="mensajeResultado">Resultado de la operación</small>
           <strong id="valorResultado">0</strong>
         </div>
+
+        <section class="history" id="historial" aria-labelledby="tituloHistorial" hidden>
+          <div class="history-head">
+            <h3 id="tituloHistorial">Últimas operaciones</h3>
+            <button class="link-button" id="vaciarHistorial" type="button">Vaciar</button>
+          </div>
+          <ol id="listaHistorial"></ol>
+        </section>
 
       </div>
     </section>

@@ -12,17 +12,26 @@ Aplicación web estática del Proyecto 010 evolucionada en cinco versiones media
 | 1.1 | `version/1.1` | Corrección de errores críticos y robustez | Completada |
 | 1.2 | `version/1.2` | Usabilidad, accesibilidad y contraste | Completada |
 | 2.1 | `version/2.1` | Modularización, rendimiento y arquitectura | Completada |
-| 2.2 | `version/2.2` | Pruebas, trazabilidad y pulido final | En curso |
+| 2.2 | `version/2.2` | Pruebas, trazabilidad y pulido final | Completada |
 
 ## Ejecución
 
 Abrir `index.html` directamente en el navegador. No requiere servidor ni dependencias para funcionar.
+
+Para ejecutar la suite de pruebas:
+
+```bash
+npm test
+```
+
+Genera `tests/reporte.html` con el resumen de las cinco suites (50 pruebas).
 
 ## Estructura
 
 ```text
 .
 ├── index.html
+├── package.json
 ├── css/
 │   ├── base.css
 │   ├── layout.css
@@ -43,10 +52,13 @@ Abrir `index.html` directamente en el navegador. No requiere servidor ni depende
 ├── evidencias/
 │   └── capturas/
 └── tests/
-    ├── check-css.mjs
     ├── check-a11y.mjs
+    ├── check-calc.mjs
+    ├── check-css.mjs
+    ├── check-html.mjs
     ├── check-modules.mjs
     ├── run-tests.mjs
+    ├── reporte.html
     ├── server.mjs
     └── responsive.html
 ```
