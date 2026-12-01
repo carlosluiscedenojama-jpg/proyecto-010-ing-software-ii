@@ -157,6 +157,31 @@
 
     a { color: inherit; }
 
+    /* v1.2: foco visible uniforme para teclado */
+    :focus-visible {
+      outline: 3px solid #0b6f80;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 0 0 10px 10px;
+      background: #0b4f5c;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      transition: top .2s ease;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
     .container {
       width: min(1100px, 90%);
       margin: auto;
@@ -206,6 +231,22 @@
     }
 
     .nav-links a:hover { color: var(--primary); }
+
+    /* v1.2: menú móvil accesible */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      color: #28545e;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
 
     /* PORTADA */
 
@@ -649,16 +690,19 @@
 
     .event-image:hover img { transform: scale(1.07); }
 
+    /* v1.2: contraste AA sobre fondo blanco (ratio > 7:1) */
     .event-card h3 {
       font-family: 'Outfit', sans-serif;
-      color: #e1f31a;
-      font-size: 22px;
+      color: #0b4f5c;
+      font-size: 23px;
+      line-height: 1.3;
       margin-bottom: 12px;
     }
 
     .event-card p {
-      color: red;
-      font-size: 20px;
+      color: #2f4f56;
+      font-size: 16px;
+      line-height: 1.75;
     }
 
     .event-label {
@@ -702,7 +746,35 @@
     }
 
     @media (max-width: 550px) {
-      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 5%;
+        right: 5%;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 0 0 16px 16px;
+        background: rgba(255, 255, 255, .98);
+        box-shadow: 0 18px 35px rgba(50, 128, 140, .16);
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a {
+        display: block;
+        padding: 11px 12px;
+        border-radius: 9px;
+      }
+
+      .nav-links a:hover {
+        background: #effbfc;
+      }
+
       .hero { padding: 75px 10px 55px; }
       .shortcuts { grid-template-columns: repeat(2, 1fr); }
       .panel { padding: 20px; }
@@ -721,10 +793,24 @@
         transition-duration: .01ms !important;
       }
     }
+
+    /* v1.2: refuerzo de contraste para usuarios que lo solicitan */
+    @media (prefers-contrast: more) {
+      body { background: #ffffff; }
+      .hero p,
+      .description,
+      .section-title p,
+      .media-caption { color: #1f3a40; }
+      .panel,
+      .shortcut { background: #ffffff; border-color: #6f9299; }
+      .event-card p { color: #1f3a40; }
+    }
   </style>
 </head>
 
 <body>
+
+  <a class="skip-link" href="#inicio">Saltar al contenido principal</a>
 
   <!-- EFECTOS DE LUZ -->
   <div class="light-effects" aria-hidden="true">
@@ -742,7 +828,11 @@
     <div class="container navbar">
       <div class="logo">PROYECTO<span>010.</span></div>
 
-      <ul class="nav-links">
+      <button class="menu-toggle" id="menuToggle" type="button"
+              aria-expanded="false" aria-controls="menuPrincipal"
+              aria-label="Abrir menú de navegación">☰</button>
+
+      <ul class="nav-links" id="menuPrincipal">
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#multimedia">Multimedia</a></li>
         <li><a href="#calculadora">Calculadora</a></li>
@@ -933,20 +1023,20 @@
 
         <p class="description">Selecciona una operación:</p>
 
-        <div class="operations">
-          <button class="operation active" data-op="sumar" type="button">
+        <div class="operations" role="group" aria-label="Selecciona una operación">
+          <button class="operation active" data-op="sumar" type="button" aria-pressed="true">
             + <span>Suma</span>
           </button>
 
-          <button class="operation" data-op="restar" type="button">
+          <button class="operation" data-op="restar" type="button" aria-pressed="false">
             − <span>Resta</span>
           </button>
 
-          <button class="operation" data-op="multiplicar" type="button">
+          <button class="operation" data-op="multiplicar" type="button" aria-pressed="false">
             × <span>Multiplicar</span>
           </button>
 
-          <button class="operation" data-op="dividir" type="button">
+          <button class="operation" data-op="dividir" type="button" aria-pressed="false">
             ÷ <span>Dividir</span>
           </button>
         </div>
@@ -1158,6 +1248,37 @@
     configurarMediosSeguros();
 
     // ==========================================
+    // 1.b MENÚ MÓVIL ACCESIBLE (v1.2)
+    // ==========================================
+
+    const menuToggle = document.getElementById("menuToggle");
+    const menuPrincipal = document.getElementById("menuPrincipal");
+
+    function cerrarMenu() {
+      if (!menuPrincipal || !menuToggle) return;
+      menuPrincipal.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Abrir menú de navegación");
+    }
+
+    if (menuToggle && menuPrincipal) {
+      menuToggle.addEventListener("click", () => {
+        const abierto = menuPrincipal.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(abierto));
+        menuToggle.setAttribute("aria-label", abierto ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+        if (abierto) menuPrincipal.querySelector("a")?.focus();
+      });
+
+      menuPrincipal.querySelectorAll("a").forEach(enlace => {
+        enlace.addEventListener("click", cerrarMenu);
+      });
+
+      document.addEventListener("keydown", evento => {
+        if (evento.key === "Escape") cerrarMenu();
+      });
+    }
+
+    // ==========================================
     // 2. CALCULADORA MATEMÁTICA
     // ==========================================
 
@@ -1171,9 +1292,13 @@
 
     botonesOperacion.forEach(boton => {
       boton.addEventListener("click", () => {
-        botonesOperacion.forEach(b => b.classList.remove("active"));
+        botonesOperacion.forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
 
         boton.classList.add("active");
+        boton.setAttribute("aria-pressed", "true");
         operacionSeleccionada = boton.dataset.op;
 
         cajaResultado.classList.remove("show");
