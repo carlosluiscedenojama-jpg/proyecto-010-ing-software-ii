@@ -1,11 +1,16 @@
-/* Proyecto 010 — módulo de calculadora (v2.1)
-   Operaciones básicas, validación y formato es-EC. */
+/* Proyecto 010 — módulo de calculadora (v2.2)
+   Operaciones básicas, validación, historial persistente y formato es-EC. */
 (function (global) {
   "use strict";
 
+  const MAX_ENTRADA = 24;
+  const MAX_HISTORIAL = 5;
+  const CLAVE_HISTORIAL = "p010.historial";
+
   const estado = {
     operacion: "sumar",
-    iniciado: false
+    iniciado: false,
+    historial: []
   };
 
   let refs = null;
@@ -20,6 +25,53 @@
 
     if (!/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(limpio)) return NaN;
     return Number(limpio);
+  }
+
+  function formatear(valor) {
+    return valor.toLocaleString("es-EC", { maximumFractionDigits: 10 });
+  }
+
+  function leerHistorial() {
+    try {
+      const guardado = global.localStorage.getItem(CLAVE_HISTORIAL);
+      const lista = guardado ? JSON.parse(guardado) : [];
+      return Array.isArray(lista) ? lista.slice(0, MAX_HISTORIAL) : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function guardarHistorial() {
+    try {
+      global.localStorage.setItem(CLAVE_HISTORIAL, JSON.stringify(estado.historial));
+    } catch (error) {
+      /* El almacenamiento puede estar bloqueado: el historial sigue en memoria. */
+    }
+  }
+
+  function pintarHistorial() {
+    if (!refs || !refs.lista) return;
+
+    refs.lista.textContent = "";
+    estado.historial.forEach(item => {
+      const fila = document.createElement("li");
+      const operacion = document.createElement("span");
+      const resultado = document.createElement("strong");
+
+      operacion.textContent = item.operacion;
+      resultado.textContent = "= " + item.resultado;
+      fila.append(operacion, resultado);
+      refs.lista.append(fila);
+    });
+
+    refs.historial.hidden = estado.historial.length === 0;
+  }
+
+  function agregarHistorial(operacion, resultado) {
+    estado.historial.unshift({ operacion, resultado });
+    estado.historial = estado.historial.slice(0, MAX_HISTORIAL);
+    guardarHistorial();
+    pintarHistorial();
   }
 
   function mostrarError(mensaje) {
@@ -39,6 +91,24 @@
 
     estado.operacion = operacion;
     refs.caja.classList.remove("show");
+  }
+
+  function limpiar() {
+    if (!refs) return;
+
+    refs.num1.value = "";
+    refs.num2.value = "";
+    refs.valor.textContent = "0";
+    refs.mensaje.textContent = "Resultado de la operación";
+    refs.valor.classList.remove("error");
+    refs.caja.classList.remove("show");
+    refs.num1.focus();
+  }
+
+  function vaciarHistorial() {
+    estado.historial = [];
+    guardarHistorial();
+    pintarHistorial();
   }
 
   function calcular() {
@@ -108,12 +178,13 @@
     let resultadoFinal = Number(resultado.toPrecision(12));
     if (Object.is(resultadoFinal, -0)) resultadoFinal = 0;
 
-    refs.mensaje.textContent =
-      nombre + ": " + n1.toLocaleString("es-EC") + " " + simbolo + " " + n2.toLocaleString("es-EC");
+    const detalle = nombre + ": " + formatear(n1) + " " + simbolo + " " + formatear(n2);
+    const textoResultado = formatear(resultadoFinal);
 
-    refs.valor.textContent = resultadoFinal.toLocaleString("es-EC", {
-      maximumFractionDigits: 10
-    });
+    refs.mensaje.textContent = detalle;
+    refs.valor.textContent = textoResultado;
+
+    agregarHistorial(detalle, textoResultado);
   }
 
   function iniciar() {
@@ -122,11 +193,15 @@
     refs = {
       botones: Array.from(document.querySelectorAll(".operation")),
       boton: document.getElementById("calcular"),
+      limpiar: document.getElementById("limpiar"),
       caja: document.getElementById("resultado"),
       valor: document.getElementById("valorResultado"),
       mensaje: document.getElementById("mensajeResultado"),
       num1: document.getElementById("num1"),
       num2: document.getElementById("num2"),
+      historial: document.getElementById("historial"),
+      lista: document.getElementById("listaHistorial"),
+      vaciar: document.getElementById("vaciarHistorial"),
       inputs: Array.from(document.querySelectorAll(".field input"))
     };
 
@@ -134,19 +209,33 @@
       return;
     }
 
+    estado.historial = leerHistorial();
+    pintarHistorial();
+
     refs.botones.forEach(boton => {
       boton.addEventListener("click", () => seleccionar(boton.dataset.op));
     });
 
     refs.boton.addEventListener("click", calcular);
+    refs.limpiar?.addEventListener("click", limpiar);
+    refs.vaciar?.addEventListener("click", vaciarHistorial);
 
     refs.inputs.forEach(input => {
       input.addEventListener("keydown", evento => {
-        if (evento.key === "Enter") calcular();
+        if (evento.key === "Enter") {
+          evento.preventDefault();
+          calcular();
+        }
+        if (evento.key === "Escape") {
+          evento.preventDefault();
+          limpiar();
+        }
       });
 
       input.addEventListener("input", () => {
-        if (input.value.length > 24) input.value = input.value.slice(0, 24);
+        if (input.value.length > MAX_ENTRADA) {
+          input.value = input.value.slice(0, MAX_ENTRADA);
+        }
       });
     });
 
@@ -157,6 +246,8 @@
   global.P010.calc = {
     iniciar,
     calcular,
+    limpiar,
+    vaciarHistorial,
     normalizarNumero,
     seleccionar,
     estado

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte de pruebas · Proyecto 010</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 20px; font-family: "Segoe UI", system-ui, sans-serif; background: #f2fafb; color: #1d3b41; }
+    main { max-width: 860px; margin: auto; background: #fff; border: 1px solid #d5e8eb; border-radius: 18px; padding: 32px; box-shadow: 0 18px 40px rgba(21,157,180,.10); }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    p.meta { margin: 0 0 22px; color: #5b7c84; font-size: 14px; }
+    .resumen { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+    .kpi { flex: 1 1 140px; padding: 16px; border-radius: 12px; background: #effbfc; border: 1px solid #cfe9ec; }
+    .kpi b { display: block; font-size: 26px; color: #0b4f5c; }
+    .kpi span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #5b7c84; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e3f0f2; font-size: 14px; }
+    th { background: #f6fcfd; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5b7c84; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge.pass { background: #dff5e8; color: #176b3a; }
+    .badge.fail { background: #fde4e4; color: #a12626; }
+    details { border: 1px solid #e3f0f2; border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 600; }
+    pre { overflow-x: auto; background: #0f2b31; color: #d9f3f6; padding: 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.55; }
+    footer { margin-top: 22px; font-size: 12px; color: #6b8b92; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Reporte de pruebas · Proyecto 010</h1>
+    <p class="meta">Generado el 1 de diciembre de 2026 a las 5:41 p. m. · 5 suites · 0.57 s</p>
+
+    <div class="resumen">
+      <div class="kpi"><b>50</b><span>Pruebas correctas</span></div>
+      <div class="kpi"><b>0</b><span>Pruebas fallidas</span></div>
+      <div class="kpi"><b>TODO OK</b><span>Resultado global</span></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Suite</th><th class="num">PASS</th><th class="num">FAIL</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><code>check-a11y.mjs</code></td>
+        <td class="num">8</td>
+        <td class="num">0</td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><code>check-calc.mjs</code></td>
+        <td class="num">13</td>
+        <td class="num">0</td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><code>check-css.mjs</code></td>
+        <td class="num">7</td>
+        <td class="num">0</td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><code>check-html.mjs</code></td>
+        <td class="num">11</td>
+        <td class="num">0</td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><code>check-modules.mjs</code></td>
+        <td class="num">11</td>
+        <td class="num">0</td>
+        <td><span class="badge pass">PASS</span></td>
+      </tr>
+      </tbody>
+    </table>
+
+    <details>
+      <summary><code>check-a11y.mjs</code> — 8 PASS / 0 FAIL</summary>
+      <pre>[PASS] El título del evento ya no usa amarillo #e1f31a
+[PASS] El párrafo del evento ya no usa rojo puro
+[PASS] Contraste del título del evento &gt;= 7:1 — 9.18:1
+[PASS] Contraste del párrafo del evento &gt;= 7:1 — 8.85:1
+[PASS] Existe foco visible uniforme
+[PASS] Existe enlace para saltar al contenido
+[PASS] El menú móvil declara aria-expanded y aria-controls
+[PASS] Las operaciones declaran aria-pressed
+
+Resultado: TODO OK</pre>
+    </details>
+    <details>
+      <summary><code>check-calc.mjs</code> — 13 PASS / 0 FAIL</summary>
+      <pre>[PASS] El módulo expone la API de la calculadora
+[PASS] Convierte coma decimal simple — "2,5" → 2.5
+[PASS] Convierte miles con punto y coma decimal — "1.234,56" → 1234.56
+[PASS] Ignora espacios alrededor — "  25  " → 25
+[PASS] Acepta punto como decimal — "12.5" → 12.5
+[PASS] Acepta notación científica — "1e3" → 1000
+[PASS] Acepta negativos con coma — "-7,25" → -7.25
+[PASS] Acepta el cero — "0" → 0
+[PASS] Rechaza texto — "abc" → NaN
+[PASS] Rechaza cadena vacía — "" → NaN
+[PASS] Rechaza signos sueltos — "--3" → NaN
+[PASS] El estado inicia en suma y sin historial cargado
+[PASS] Expone limpiar y vaciarHistorial
+
+Resultado: TODO OK</pre>
+    </details>
+    <details>
+      <summary><code>check-css.mjs</code> — 7 PASS / 0 FAIL</summary>
+      <pre>[PASS] El selector universal no está mal escrito como '- {'
+[PASS] El selector universal cubre pseudo-elementos
+[PASS] Existe respaldo para imágenes con data-fallback
+[PASS] Existe manejo del error de video y reintento
+[PASS] La calculadora normaliza coma decimal
+[PASS] Los campos de la calculadora permiten texto validado
+[PASS] El resultado conserva aria-live
+
+Resultado: TODO OK</pre>
+    </details>
+    <details>
+      <summary><code>check-html.mjs</code> — 11 PASS / 0 FAIL</summary>
+      <pre>[PASS] Declara el idioma español
+[PASS] Declara la codificación UTF-8
+[PASS] Declara la vista responsive
+[PASS] Tiene un título descriptivo
+[PASS] Tiene un solo encabezado principal h1
+[PASS] Los identificadores son únicos — 25 ids
+[PASS] Todas las imágenes declaran alt — 6 imágenes
+[PASS] Todos los recursos locales existen — 10 recursos
+[PASS] Los enlaces internos apuntan a secciones existentes — 6 enlaces
+[PASS] La calculadora incluye limpiar e historial accesible
+[PASS] Los cinco módulos se cargan con defer
+
+Resultado: TODO OK</pre>
+    </details>
+    <details>
+      <summary><code>check-modules.mjs</code> — 11 PASS / 0 FAIL</summary>
+      <pre>[PASS] index.html ya no contiene bloques &lt;style&gt; inline
+[PASS] index.html ya no contiene &lt;script&gt; inline
+[PASS] Se enlazan las cinco hojas CSS
+[PASS] Se enlazan los cinco módulos JS con defer
+[PASS] Los archivos CSS existen
+[PASS] Los archivos JS existen
+[PASS] Existe un punto de entrada main.js
+[PASS] La multimedia está aislada en media.js
+[PASS] La calculadora está aislada en calculator.js
+[PASS] La navegación está aislada en nav.js
+[PASS] Se aplica content-visibility a las secciones
+
+Resultado: TODO OK</pre>
+    </details>
+
+    <footer>Ejecutado con <code>node tests/run-tests.mjs</code> · Proyecto 010 · Ingeniería de Software II</footer>
+  </main>
+</body>
+</html>
