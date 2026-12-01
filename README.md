@@ -8,11 +8,11 @@ Aplicación web estática del Proyecto 010 evolucionada en cinco versiones media
 
 | Versión | Rama | Enfoque | Estado |
 |---|---|---|---|
-| 1.0 | `version/1.0` | Línea base recibida y auditoría inicial | En curso |
-| 1.1 | `version/1.1` | Corrección de errores críticos y robustez | Pendiente |
-| 1.2 | `version/1.2` | Usabilidad, accesibilidad y contraste | Pendiente |
-| 2.1 | `version/2.1` | Modularización, rendimiento y arquitectura | Pendiente |
-| 2.2 | `version/2.2` | Pruebas, trazabilidad y pulido final | Pendiente |
+| 1.0 | `version/1.0` | Línea base recibida y auditoría inicial | Completada |
+| 1.1 | `version/1.1` | Corrección de errores críticos y robustez | Completada |
+| 1.2 | `version/1.2` | Usabilidad, accesibilidad y contraste | Completada |
+| 2.1 | `version/2.1` | Modularización, rendimiento y arquitectura | Completada |
+| 2.2 | `version/2.2` | Pruebas, trazabilidad y pulido final | En curso |
 
 ## Ejecución
 
@@ -23,12 +23,32 @@ Abrir `index.html` directamente en el navegador. No requiere servidor ni depende
 ```text
 .
 ├── index.html
+├── css/
+│   ├── base.css
+│   ├── layout.css
+│   ├── components.css
+│   ├── animations.css
+│   └── responsive.css
+├── js/
+│   ├── data.js
+│   ├── media.js
+│   ├── calculator.js
+│   ├── nav.js
+│   └── main.js
 ├── docs/
 │   ├── Informe_Practica4_Proyecto010.docx
-│   └── AUDITORIA_v1.0.md
+│   ├── AUDITORIA_v1.0.md
+│   ├── ARQUITECTURA.md
+│   └── CAMBIOS_v1.1.md ... CAMBIOS_v2.2.md
 ├── evidencias/
 │   └── capturas/
 └── tests/
+    ├── check-css.mjs
+    ├── check-a11y.mjs
+    ├── check-modules.mjs
+    ├── run-tests.mjs
+    ├── server.mjs
+    └── responsive.html
 ```
 
 ## Autor

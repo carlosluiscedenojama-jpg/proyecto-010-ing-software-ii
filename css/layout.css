@@ -1,0 +1,190 @@
+/* Proyecto 010 — estructura: navegación, portada, secciones y pie (v2.1) */
+/* NAVEGACIÓN */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 255, 255, .84);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #28545e;
+    }
+
+    .logo span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: .3s;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    /* v1.2: menú móvil accesible */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      color: #28545e;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* PORTADA */
+
+    .hero {
+      text-align: center;
+      padding: 110px 15px 85px;
+      animation: appear .9s ease both;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 17px;
+      border: 1px solid rgba(21,157,180,.25);
+      border-radius: 30px;
+      background: rgba(255,255,255,.72);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 26px;
+      box-shadow: 0 5px 18px rgba(80,160,170,.08);
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(39px, 7vw, 70px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+      color: #28545e;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #159db4, #55c4c5, #649fdd, #159db4);
+      background-size: 250% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: gradient 6s linear infinite;
+    }
+
+    @keyframes gradient {
+      to { background-position: 250% center; }
+    }
+
+    .hero p {
+      max-width: 670px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 14px 27px;
+      border-radius: 13px;
+      background: linear-gradient(110deg, #159db4, #54c4c7);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(21,157,180,.23);
+      transition: .3s;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 32px rgba(21,157,180,.35);
+    }
+
+    
+/* SECCIONES */
+
+    section.content-section {
+      margin-bottom: 75px;
+      scroll-margin-top: 100px;
+      /* v2.1: el navegador puede omitir el render fuera de pantalla */
+      content-visibility: auto;
+      contain-intrinsic-size: auto 620px;
+    }
+
+    .panel {
+      padding: 32px;
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(54,160,175,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      transition: .3s;
+    }
+
+    .panel:hover {
+      border-color: rgba(21,157,180,.32);
+      box-shadow: 0 15px 40px rgba(55,135,145,.13);
+    }
+
+    .panel h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      color: #28545e;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 23px;
+    }
+
+    
+/* PIE DE PÁGINA */
+
+    footer {
+      margin-top: 30px;
+      padding: 38px 15px;
+      text-align: center;
+      background: rgba(255,255,255,.7);
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }

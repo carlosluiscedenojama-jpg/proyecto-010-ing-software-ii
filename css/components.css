@@ -1,0 +1,367 @@
+/* Proyecto 010 — componentes: accesos, multimedia, calculadora y evento (v2.1) */
+/* ACCESOS DIRECTOS */
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 31px;
+      color: #28545e;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 85px;
+    }
+
+    .shortcut {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 12px;
+      text-align: center;
+      text-decoration: none;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(54,160,175,.15);
+      border-radius: 19px;
+      box-shadow: 0 7px 22px rgba(55,135,145,.07);
+      transition: .35s;
+    }
+
+    .shortcut::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(104,215,220,.25), transparent 75%);
+      opacity: 0;
+      transition: .35s;
+    }
+
+    .shortcut:hover {
+      transform: translateY(-9px);
+      border-color: rgba(21,157,180,.5);
+      box-shadow: 0 15px 35px rgba(55,145,155,.17);
+    }
+
+    .shortcut:hover::before { opacity: 1; }
+
+    .brand-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 57px;
+      height: 57px;
+      margin: 0 auto 12px;
+      border-radius: 17px;
+      background: #f2fbfc;
+      position: relative;
+      transition: .35s;
+    }
+
+    .brand-icon img,
+    .brand-icon svg {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-icon .canva-fallback {
+      display: none;
+      font-family: "Outfit", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -2px;
+      line-height: 1;
+      background: linear-gradient(120deg, #00c4cc, #4b7bec, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-icon .canva-fallback.visible { display: block; }
+
+    .shortcut:hover .brand-icon {
+      transform: scale(1.12) rotate(-4deg);
+      background: white;
+      box-shadow: 0 5px 18px rgba(21,157,180,.13);
+    }
+
+    .shortcut strong {
+      display: block;
+      font-size: 14px;
+      color: #31545d;
+      position: relative;
+    }
+
+    .shortcut small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+      position: relative;
+    }
+
+    
+/* MULTIMEDIA */
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .media-box {
+      overflow: hidden;
+      background: #f0f9fa;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .media-box img,
+    .media-box video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #dceff0;
+      transition: transform .5s;
+    }
+
+    .media-box:hover img { transform: scale(1.04); }
+
+    .media-caption {
+      padding: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      background: white;
+    }
+
+    /* v1.1: respaldo visible cuando un recurso multimedia falla */
+    .media-error {
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      min-height: 190px;
+      padding: 22px;
+      text-align: center;
+      font-size: 13px;
+      color: #7f2b2b;
+      background: linear-gradient(135deg, #fff5f5, #fffafa);
+      border-bottom: 1px solid rgba(180, 50, 50, .15);
+    }
+
+    .media-error strong {
+      font-size: 15px;
+    }
+
+    .is-failed {
+      display: none !important;
+    }
+
+    .media-retry {
+      margin-top: 4px;
+      padding: 8px 14px;
+      border: 1px solid rgba(127, 43, 43, .25);
+      border-radius: 9px;
+      background: white;
+      color: #7f2b2b;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .media-retry:hover {
+      background: #fff0f0;
+    }
+
+    .img-fallback {
+      object-fit: contain !important;
+      background: #e6f6f7;
+    }
+
+    
+/* CALCULADORA */
+
+    .calculator {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 11px;
+      outline: none;
+      border: 1px solid var(--border);
+      background: #f6fcfd;
+      color: var(--text);
+      font-size: 16px;
+      transition: .3s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21,157,180,.12);
+      background: white;
+    }
+
+    .operations {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .operation {
+      padding: 13px 5px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #eff9fa;
+      color: #3a6570;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .operation span {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .operation:hover,
+    .operation.active {
+      background: linear-gradient(120deg, #159db4, #58c5c8);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(21,157,180,.2);
+    }
+
+    .calculate {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(100deg, #159db4, #54c4c7);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .calculate:hover {
+      filter: brightness(1.06);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(21,157,180,.23);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(21,157,180,.22);
+      background: linear-gradient(120deg, #effcfc, #f5ffff);
+      text-align: center;
+      animation: appear .4s ease;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-box small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .result-box strong {
+      font-family: 'Outfit', sans-serif;
+      font-size: 34px;
+      color: var(--primary-dark);
+      overflow-wrap: anywhere;
+    }
+
+    .error { color: #d95353 !important; }
+
+    
+/* EVENTO TECNOLÓGICO */
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 27px;
+      align-items: center;
+    }
+
+    .event-image {
+      overflow: hidden;
+      border-radius: 17px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(170, 230, 6, 0.15);
+    }
+
+    .event-image img {
+      display: block;
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      transition: transform .6s;
+    }
+
+    .event-image:hover img { transform: scale(1.07); }
+
+    /* v1.2: contraste AA sobre fondo blanco (ratio > 7:1) */
+    .event-card h3 {
+      font-family: 'Outfit', sans-serif;
+      color: #0b4f5c;
+      font-size: 23px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .event-card p {
+      color: #2f4f56;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .event-label {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 7px 13px;
+      border-radius: 20px;
+      color: #087e98;
+      background: #e2f7f7;
+      font-size: 11px;
+      font-weight: 800;
+    }

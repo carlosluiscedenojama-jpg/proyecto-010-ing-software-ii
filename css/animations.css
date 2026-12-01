@@ -1,0 +1,105 @@
+/* Proyecto 010 — animaciones y efectos de luz (v2.1) */
+/* LUCES ANIMADAS DE FONDO */
+
+    .light-effects {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .light {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: .34;
+      animation: moveLight 15s ease-in-out infinite alternate;
+    }
+
+    .light-one {
+      background: #8be5e9;
+      top: -180px;
+      left: -150px;
+    }
+
+    .light-two {
+      background: #a6d9ff;
+      top: 25%;
+      right: -200px;
+      animation-delay: -5s;
+    }
+
+    .light-three {
+      background: #b9f2df;
+      bottom: -220px;
+      left: 30%;
+      animation-delay: -9s;
+    }
+
+    .light-four {
+      width: 250px;
+      height: 250px;
+      background: #c3b8ff;
+      top: 60%;
+      left: -150px;
+      animation-delay: -3s;
+    }
+
+    @keyframes moveLight {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(180px, 100px) scale(1.25); }
+      100% { transform: translate(-80px, 200px) scale(.9); }
+    }
+
+    /* DESTELLOS QUE CRUZAN LA PÁGINA */
+
+    .light-beam {
+      position: fixed;
+      top: -120%;
+      left: 10%;
+      width: 2px;
+      height: 220%;
+      background: linear-gradient(
+        transparent,
+        rgba(255,255,255,0),
+        rgba(255,255,255,.95),
+        rgba(105,201,213,.5),
+        transparent
+      );
+      box-shadow: 0 0 18px 5px rgba(80, 190, 210, .13);
+      transform: rotate(25deg);
+      pointer-events: none;
+      z-index: -1;
+      animation: beamMove 12s linear infinite;
+    }
+
+    .beam-two {
+      left: 70%;
+      width: 3px;
+      opacity: .6;
+      animation-delay: -6s;
+      animation-duration: 16s;
+    }
+
+    .beam-three {
+      left: 45%;
+      opacity: .4;
+      animation-delay: -9s;
+      animation-duration: 20s;
+    }
+
+    @keyframes beamMove {
+      0% {
+        transform: translate(-250px, -100%) rotate(25deg);
+        opacity: 0;
+      }
+      15% { opacity: .8; }
+      75% { opacity: .7; }
+      100% {
+        transform: translate(350px, 100%) rotate(25deg);
+        opacity: 0;
+      }
+    }
