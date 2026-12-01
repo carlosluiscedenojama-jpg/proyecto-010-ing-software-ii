@@ -1,0 +1,1120 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e9faff">
+  <meta name="description" content="Proyecto 010 - Experiencia digital interactiva">
+  <title>Proyecto 010 | Experiencia Digital</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #effbfc;
+      --white: #ffffff;
+      --surface: #f8ffff;
+      --primary: #159db4;
+      --primary-dark: #087e98;
+      --secondary: #69c9d5;
+      --turquoise: #a8e9e7;
+      --text: #24434c;
+      --muted: #718d94;
+      --border: rgba(43, 145, 160, .15);
+      --shadow: 0 12px 35px rgba(50, 128, 140, .10);
+      --radius: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f2fcff 0%, #e6f8f8 48%, #f5fbff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* LUCES ANIMADAS DE FONDO */
+
+    .light-effects {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .light {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: .34;
+      animation: moveLight 15s ease-in-out infinite alternate;
+    }
+
+    .light-one {
+      background: #8be5e9;
+      top: -180px;
+      left: -150px;
+    }
+
+    .light-two {
+      background: #a6d9ff;
+      top: 25%;
+      right: -200px;
+      animation-delay: -5s;
+    }
+
+    .light-three {
+      background: #b9f2df;
+      bottom: -220px;
+      left: 30%;
+      animation-delay: -9s;
+    }
+
+    .light-four {
+      width: 250px;
+      height: 250px;
+      background: #c3b8ff;
+      top: 60%;
+      left: -150px;
+      animation-delay: -3s;
+    }
+
+    @keyframes moveLight {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(180px, 100px) scale(1.25); }
+      100% { transform: translate(-80px, 200px) scale(.9); }
+    }
+
+    /* DESTELLOS QUE CRUZAN LA PÁGINA */
+
+    .light-beam {
+      position: fixed;
+      top: -120%;
+      left: 10%;
+      width: 2px;
+      height: 220%;
+      background: linear-gradient(
+        transparent,
+        rgba(255,255,255,0),
+        rgba(255,255,255,.95),
+        rgba(105,201,213,.5),
+        transparent
+      );
+      box-shadow: 0 0 18px 5px rgba(80, 190, 210, .13);
+      transform: rotate(25deg);
+      pointer-events: none;
+      z-index: -1;
+      animation: beamMove 12s linear infinite;
+    }
+
+    .beam-two {
+      left: 70%;
+      width: 3px;
+      opacity: .6;
+      animation-delay: -6s;
+      animation-duration: 16s;
+    }
+
+    .beam-three {
+      left: 45%;
+      opacity: .4;
+      animation-delay: -9s;
+      animation-duration: 20s;
+    }
+
+    @keyframes beamMove {
+      0% {
+        transform: translate(-250px, -100%) rotate(25deg);
+        opacity: 0;
+      }
+      15% { opacity: .8; }
+      75% { opacity: .7; }
+      100% {
+        transform: translate(350px, 100%) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* NAVEGACIÓN */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 255, 255, .84);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #28545e;
+    }
+
+    .logo span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: .3s;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    /* PORTADA */
+
+    .hero {
+      text-align: center;
+      padding: 110px 15px 85px;
+      animation: appear .9s ease both;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 17px;
+      border: 1px solid rgba(21,157,180,.25);
+      border-radius: 30px;
+      background: rgba(255,255,255,.72);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 26px;
+      box-shadow: 0 5px 18px rgba(80,160,170,.08);
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(39px, 7vw, 70px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+      color: #28545e;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #159db4, #55c4c5, #649fdd, #159db4);
+      background-size: 250% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: gradient 6s linear infinite;
+    }
+
+    @keyframes gradient {
+      to { background-position: 250% center; }
+    }
+
+    .hero p {
+      max-width: 670px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 14px 27px;
+      border-radius: 13px;
+      background: linear-gradient(110deg, #159db4, #54c4c7);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(21,157,180,.23);
+      transition: .3s;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 32px rgba(21,157,180,.35);
+    }
+
+    /* ACCESOS DIRECTOS */
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 31px;
+      color: #28545e;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 85px;
+    }
+
+    .shortcut {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 12px;
+      text-align: center;
+      text-decoration: none;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(54,160,175,.15);
+      border-radius: 19px;
+      box-shadow: 0 7px 22px rgba(55,135,145,.07);
+      transition: .35s;
+    }
+
+    .shortcut::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(104,215,220,.25), transparent 75%);
+      opacity: 0;
+      transition: .35s;
+    }
+
+    .shortcut:hover {
+      transform: translateY(-9px);
+      border-color: rgba(21,157,180,.5);
+      box-shadow: 0 15px 35px rgba(55,145,155,.17);
+    }
+
+    .shortcut:hover::before { opacity: 1; }
+
+    .brand-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 57px;
+      height: 57px;
+      margin: 0 auto 12px;
+      border-radius: 17px;
+      background: #f2fbfc;
+      position: relative;
+      transition: .35s;
+    }
+
+    .brand-icon img,
+    .brand-icon svg {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-icon .canva-fallback {
+      display: none;
+      font-family: "Outfit", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -2px;
+      line-height: 1;
+      background: linear-gradient(120deg, #00c4cc, #4b7bec, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-icon .canva-fallback.visible { display: block; }
+
+    .shortcut:hover .brand-icon {
+      transform: scale(1.12) rotate(-4deg);
+      background: white;
+      box-shadow: 0 5px 18px rgba(21,157,180,.13);
+    }
+
+    .shortcut strong {
+      display: block;
+      font-size: 14px;
+      color: #31545d;
+      position: relative;
+    }
+
+    .shortcut small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+      position: relative;
+    }
+
+    /* SECCIONES */
+
+    section.content-section {
+      margin-bottom: 75px;
+      scroll-margin-top: 100px;
+    }
+
+    .panel {
+      padding: 32px;
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(54,160,175,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      transition: .3s;
+    }
+
+    .panel:hover {
+      border-color: rgba(21,157,180,.32);
+      box-shadow: 0 15px 40px rgba(55,135,145,.13);
+    }
+
+    .panel h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      color: #28545e;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 23px;
+    }
+
+    /* MULTIMEDIA */
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .media-box {
+      overflow: hidden;
+      background: #f0f9fa;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .media-box img,
+    .media-box video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #dceff0;
+      transition: transform .5s;
+    }
+
+    .media-box:hover img { transform: scale(1.04); }
+
+    .media-caption {
+      padding: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      background: white;
+    }
+
+    /* CALCULADORA */
+
+    .calculator {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 11px;
+      outline: none;
+      border: 1px solid var(--border);
+      background: #f6fcfd;
+      color: var(--text);
+      font-size: 16px;
+      transition: .3s;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21,157,180,.12);
+      background: white;
+    }
+
+    .operations {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .operation {
+      padding: 13px 5px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #eff9fa;
+      color: #3a6570;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .operation span {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .operation:hover,
+    .operation.active {
+      background: linear-gradient(120deg, #159db4, #58c5c8);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(21,157,180,.2);
+    }
+
+    .calculate {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(100deg, #159db4, #54c4c7);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .calculate:hover {
+      filter: brightness(1.06);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(21,157,180,.23);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(21,157,180,.22);
+      background: linear-gradient(120deg, #effcfc, #f5ffff);
+      text-align: center;
+      animation: appear .4s ease;
+    }
+
+    .result-box.show { display: block; }
+
+    .result-box small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .result-box strong {
+      font-family: 'Outfit', sans-serif;
+      font-size: 34px;
+      color: var(--primary-dark);
+      overflow-wrap: anywhere;
+    }
+
+    .error { color: #d95353 !important; }
+
+    /* EVENTO TECNOLÓGICO */
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 27px;
+      align-items: center;
+    }
+
+    .event-image {
+      overflow: hidden;
+      border-radius: 17px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(170, 230, 6, 0.15);
+    }
+
+    .event-image img {
+      display: block;
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      transition: transform .6s;
+    }
+
+    .event-image:hover img { transform: scale(1.07); }
+
+    .event-card h3 {
+      font-family: 'Outfit', sans-serif;
+      color: #e1f31a;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .event-card p {
+      color: red;
+      font-size: 20px;
+    }
+
+    .event-label {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 7px 13px;
+      border-radius: 20px;
+      color: #087e98;
+      background: #e2f7f7;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* PIE DE PÁGINA */
+
+    footer {
+      margin-top: 30px;
+      padding: 38px 15px;
+      text-align: center;
+      background: rgba(255,255,255,.7);
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+      .shortcuts { grid-template-columns: repeat(3, 1fr); }
+      .media-grid { grid-template-columns: 1fr; }
+      .event-card { grid-template-columns: 1fr; }
+      .event-image img { height: 240px; }
+    }
+
+    @media (max-width: 550px) {
+      .nav-links { display: none; }
+      .hero { padding: 75px 10px 55px; }
+      .shortcuts { grid-template-columns: repeat(2, 1fr); }
+      .panel { padding: 20px; }
+      .inputs { grid-template-columns: 1fr; }
+      .operations { gap: 7px; }
+      .operation { font-size: 17px; }
+      .section-title h2 { font-size: 26px; }
+      .light { opacity: .22; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- EFECTOS DE LUZ -->
+  <div class="light-effects" aria-hidden="true">
+    <div class="light light-one"></div>
+    <div class="light light-two"></div>
+    <div class="light light-three"></div>
+    <div class="light light-four"></div>
+    <div class="light-beam"></div>
+    <div class="light-beam beam-two"></div>
+    <div class="light-beam beam-three"></div>
+  </div>
+
+  <!-- NAVEGACIÓN -->
+  <header>
+    <div class="container navbar">
+      <div class="logo">PROYECTO<span>010.</span></div>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#multimedia">Multimedia</a></li>
+        <li><a href="#calculadora">Calculadora</a></li>
+        <li><a href="#evento">Tecnología</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+      <div class="tag">✦ ACTIVIDAD HTML · CSS · JAVASCRIPT</div>
+
+      <h1>
+        Explora el mundo de la<br>
+        <span class="gradient-text">tecnología digital.</span>
+      </h1>
+
+      <p>
+        Bienvenido a Proyecto 010, un espacio interactivo donde el diseño,
+        la creatividad y la tecnología se combinan para ofrecer una
+        experiencia digital moderna.
+      </p>
+
+      <a href="#accesos" class="hero-button">Explorar proyecto →</a>
+    </section>
+
+    <!-- ACCESOS DIRECTOS -->
+    <section id="accesos">
+      <div class="section-title">
+        <h2>Accesos directos</h2>
+        <p>Explora tus plataformas digitales favoritas.</p>
+      </div>
+
+      <div class="shortcuts">
+
+        <!-- GOOGLE: G MULTICOLOR SVG -->
+        <a class="shortcut" href="https://www.google.com"
+           target="_blank" rel="noopener noreferrer">
+          <div class="brand-icon" aria-label="Logotipo de Google">
+            <svg viewBox="0 0 48 48" role="img" aria-labelledby="googleLogoTitle">
+              <title id="googleLogoTitle">Google</title>
+              <defs>
+                <linearGradient id="googleBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4285F4"/>
+                  <stop offset="1" stop-color="#1A73E8"/>
+                </linearGradient>
+                <linearGradient id="googleRed" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#EA4335"/>
+                  <stop offset="1" stop-color="#D93025"/>
+                </linearGradient>
+                <linearGradient id="googleYellow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FBBC05"/>
+                  <stop offset="1" stop-color="#F9AB00"/>
+                </linearGradient>
+                <linearGradient id="googleGreen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#34A853"/>
+                  <stop offset="1" stop-color="#188038"/>
+                </linearGradient>
+              </defs>
+              <path d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z" fill="url(#googleBlue)"/>
+              <path d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z" fill="url(#googleGreen)"/>
+              <path d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8l6.8-5.3z" fill="url(#googleYellow)"/>
+              <path d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3c1.6-4.8 6.1-8.3 11.4-8.3z" fill="url(#googleRed)"/>
+            </svg>
+          </div>
+          <strong>Google</strong>
+          <small>Buscador web</small>
+        </a>
+
+        <!-- WIKIPEDIA -->
+        <a class="shortcut" href="https://www.wikipedia.org"
+           target="_blank" rel="noopener noreferrer">
+          <div class="brand-icon">
+            <img src="https://cdn.simpleicons.org/wikipedia/000000"
+                 alt="Logo de Wikipedia">
+          </div>
+          <strong>Wikipedia</strong>
+          <small>Enciclopedia digital</small>
+        </a>
+
+        <!-- YOUTUBE -->
+        <a class="shortcut" href="https://www.youtube.com"
+           target="_blank" rel="noopener noreferrer">
+          <div class="brand-icon">
+            <img src="https://cdn.simpleicons.org/youtube/FF0033"
+                 alt="Logo de YouTube">
+          </div>
+          <strong>YouTube</strong>
+          <small>Videos y contenido</small>
+        </a>
+
+        <!-- GITHUB -->
+        <a class="shortcut" href="https://github.com"
+           target="_blank" rel="noopener noreferrer">
+          <div class="brand-icon">
+            <img src="https://cdn.simpleicons.org/github/181717"
+                 alt="Logo de GitHub">
+          </div>
+          <strong>GitHub</strong>
+          <small>Desarrollo de software</small>
+        </a>
+
+        <!-- CANVA: IMAGEN CON RESPALDO VISUAL -->
+        <a class="shortcut" href="https://www.canva.com"
+           target="_blank" rel="noopener noreferrer">
+          <div class="brand-icon" aria-label="Logotipo de Canva">
+            <img
+              src="https://static.canva.com/web/images/8439b51bb7a19f6e65ce1064bc37c197.svg"
+              alt="Logo de Canva"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
+            <span class="canva-fallback" aria-hidden="true">Canva</span>
+          </div>
+          <strong>Canva</strong>
+          <small>Diseño creativo</small>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- MULTIMEDIA -->
+    <section class="content-section" id="multimedia">
+      <div class="panel">
+
+        <h2>Contenido multimedia</h2>
+        <p class="description">
+          Imágenes y videos seleccionados aleatoriamente al cargar la página.
+        </p>
+
+        <div class="media-grid">
+
+          <div class="media-box">
+            <img id="imagenAleatoria"
+                 src="https://picsum.photos/seed/proyecto010/800/450"
+                 alt="Imagen tecnológica aleatoria">
+            <div class="media-caption">
+              🖼️ Galería de imágenes aleatorias
+            </div>
+          </div>
+
+          <div class="media-box">
+            <video id="videoAleatorio" controls preload="metadata" playsinline
+                   poster="https://picsum.photos/seed/video010/800/450">
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4"
+                      type="video/mp4">
+              Tu navegador no soporta videos HTML5.
+            </video>
+            <div class="media-caption">
+              🎬 Reproductor de video interactivo
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section class="content-section" id="calculadora">
+      <div class="panel calculator">
+
+        <h2>Calculadora inteligente</h2>
+        <p class="description">
+          Introduce dos números y selecciona la operación matemática que deseas realizar.
+        </p>
+
+        <div class="inputs">
+          <div class="field">
+            <label for="num1">PRIMER NÚMERO</label>
+            <input type="number" id="num1" placeholder="Ej. 25" step="any">
+          </div>
+
+          <div class="field">
+            <label for="num2">SEGUNDO NÚMERO</label>
+            <input type="number" id="num2" placeholder="Ej. 5" step="any">
+          </div>
+        </div>
+
+        <p class="description">Selecciona una operación:</p>
+
+        <div class="operations">
+          <button class="operation active" data-op="sumar" type="button">
+            + <span>Suma</span>
+          </button>
+
+          <button class="operation" data-op="restar" type="button">
+            − <span>Resta</span>
+          </button>
+
+          <button class="operation" data-op="multiplicar" type="button">
+            × <span>Multiplicar</span>
+          </button>
+
+          <button class="operation" data-op="dividir" type="button">
+            ÷ <span>Dividir</span>
+          </button>
+        </div>
+
+        <button class="calculate" id="calcular" type="button">
+          CALCULAR RESULTADO →
+        </button>
+
+        <div class="result-box" id="resultado" aria-live="polite">
+          <small id="mensajeResultado">Resultado de la operación</small>
+          <strong id="valorResultado">0</strong>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EVENTO TECNOLÓGICO -->
+    <section class="content-section" id="evento">
+      <div class="panel">
+
+        <h2>Evento tecnológico</h2>
+        <p class="description">
+          Innovación, aprendizaje y nuevas oportunidades.
+        </p>
+
+        <div class="event-card">
+
+          <div class="event-image">
+            <img
+              src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=85"
+              alt="Evento tecnológico con asistentes en una conferencia">
+          </div>
+
+          <div>
+            <h3>Campus Party y el futuro digital</h3>
+
+            <p>
+              
+              La Campus Party es un evento tecnológico en el que estudiantes,
+              desarrolladores y emprendedores se reúnen para compartir proyectos
+              e ideas innovadoras. Entre sus principales áreas de interés destacan
+              la inteligencia artificial, la robótica, el desarrollo de software
+              y las nuevas tecnologías.
+              <br><br>
+              Estos encuentros fomentan el aprendizaje práctico, el intercambio
+              de conocimientos y la creatividad, impulsando el talento de las
+              nuevas generaciones en el entorno digital.
+            </p>
+
+            <span class="event-label">TECNOLOGÍA · INNOVACIÓN · FUTURO</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="logo">PROYECTO<span>010.</span></div>
+    <p style="margin-top:10px;">
+      Actividad académica de desarrollo web · HTML, CSS y JavaScript
+    </p>
+    <p style="margin-top:6px;">© 2026 · Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. SELECCIÓN ALEATORIA DE IMÁGENES Y VIDEOS
+    // ==========================================
+
+    const imagenes = [
+      "https://picsum.photos/seed/tecnologia1/800/450",
+      "https://picsum.photos/seed/tecnologia2/800/450",
+      "https://picsum.photos/seed/tecnologia3/800/450",
+      "https://picsum.photos/seed/tecnologia4/800/450",
+      "https://picsum.photos/seed/tecnologia5/800/450",
+      "https://picsum.photos/seed/tecnologia6/800/450"
+    ];
+
+    const videos = [
+      "https://www.w3schools.com/html/mov_bbb.mp4",
+      "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+    ];
+
+    function elegirAleatorio(lista) {
+      return lista[Math.floor(Math.random() * lista.length)];
+    }
+
+    function elegirDiferente(lista, clave) {
+      const anterior = sessionStorage.getItem(clave);
+      let nuevo = elegirAleatorio(lista);
+
+      if (lista.length > 1 && nuevo === anterior) {
+        const opciones = lista.filter(elemento => elemento !== anterior);
+        nuevo = elegirAleatorio(opciones);
+      }
+
+      sessionStorage.setItem(clave, nuevo);
+      return nuevo;
+    }
+
+    const imagen = document.getElementById("imagenAleatoria");
+    const video = document.getElementById("videoAleatorio");
+
+    imagen.src = elegirDiferente(imagenes, "ultimaImagen010");
+
+    const videoNuevo = elegirDiferente(videos, "ultimoVideo010");
+    video.querySelector("source").src = videoNuevo;
+    video.load();
+
+    // ==========================================
+    // 2. CALCULADORA MATEMÁTICA
+    // ==========================================
+
+    let operacionSeleccionada = "sumar";
+
+    const botonesOperacion = document.querySelectorAll(".operation");
+    const botonCalcular = document.getElementById("calcular");
+    const cajaResultado = document.getElementById("resultado");
+    const valorResultado = document.getElementById("valorResultado");
+    const mensajeResultado = document.getElementById("mensajeResultado");
+
+    botonesOperacion.forEach(boton => {
+      boton.addEventListener("click", () => {
+        botonesOperacion.forEach(b => b.classList.remove("active"));
+
+        boton.classList.add("active");
+        operacionSeleccionada = boton.dataset.op;
+
+        cajaResultado.classList.remove("show");
+      });
+    });
+
+    function calcular() {
+      const entrada1 = document.getElementById("num1").value.trim();
+      const entrada2 = document.getElementById("num2").value.trim();
+
+      const n1 = Number(entrada1);
+      const n2 = Number(entrada2);
+
+      cajaResultado.classList.add("show");
+      valorResultado.classList.remove("error");
+
+      if (entrada1 === "" || entrada2 === "") {
+        mostrarError("Ingresa los dos números para continuar.");
+        return;
+      }
+
+      if (!Number.isFinite(n1) || !Number.isFinite(n2)) {
+        mostrarError("Introduce números válidos.");
+        return;
+      }
+
+      let resultado;
+      let simbolo;
+      let nombre;
+
+      switch (operacionSeleccionada) {
+        case "sumar":
+          resultado = n1 + n2;
+          simbolo = "+";
+          nombre = "Suma";
+          break;
+
+        case "restar":
+          resultado = n1 - n2;
+          simbolo = "−";
+          nombre = "Resta";
+          break;
+
+        case "multiplicar":
+          resultado = n1 * n2;
+          simbolo = "×";
+          nombre = "Multiplicación";
+          break;
+
+        case "dividir":
+          if (n2 === 0) {
+            mostrarError("No se puede dividir entre cero.");
+            return;
+          }
+
+          resultado = n1 / n2;
+          simbolo = "÷";
+          nombre = "División";
+          break;
+
+        default:
+          mostrarError("Selecciona una operación válida.");
+          return;
+      }
+
+      if (!Number.isFinite(resultado)) {
+        mostrarError("El resultado es demasiado grande.");
+        return;
+      }
+
+      const resultadoFinal = Number(resultado.toPrecision(12));
+
+      mensajeResultado.textContent =
+        nombre + ": " + n1 + " " + simbolo + " " + n2;
+
+      valorResultado.textContent = resultadoFinal.toLocaleString("es-EC", {
+        maximumFractionDigits: 10
+      });
+    }
+
+    function mostrarError(mensaje) {
+      mensajeResultado.textContent = "Atención";
+      valorResultado.textContent = mensaje;
+      valorResultado.classList.add("error");
+    }
+
+    botonCalcular.addEventListener("click", calcular);
+
+    document.querySelectorAll(".field input").forEach(input => {
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") calcular();
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
+
