@@ -28,10 +28,16 @@
       --radius: 22px;
     }
 
-    * {
+    /* v1.1: selector universal normalizado. La regresión `- {` se bloquea en tests/check-css.mjs */
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    html {
       scroll-behavior: smooth;
     }
 
@@ -453,6 +459,48 @@
       background: white;
     }
 
+    /* v1.1: respaldo visible cuando un recurso multimedia falla */
+    .media-error {
+      display: grid;
+      place-items: center;
+      gap: 8px;
+      min-height: 190px;
+      padding: 22px;
+      text-align: center;
+      font-size: 13px;
+      color: #7f2b2b;
+      background: linear-gradient(135deg, #fff5f5, #fffafa);
+      border-bottom: 1px solid rgba(180, 50, 50, .15);
+    }
+
+    .media-error strong {
+      font-size: 15px;
+    }
+
+    .is-failed {
+      display: none !important;
+    }
+
+    .media-retry {
+      margin-top: 4px;
+      padding: 8px 14px;
+      border: 1px solid rgba(127, 43, 43, .25);
+      border-radius: 9px;
+      background: white;
+      color: #7f2b2b;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .media-retry:hover {
+      background: #fff0f0;
+    }
+
+    .img-fallback {
+      object-fit: contain !important;
+      background: #e6f6f7;
+    }
+
     /* CALCULADORA */
 
     .calculator {
@@ -771,7 +819,8 @@
            target="_blank" rel="noopener noreferrer">
           <div class="brand-icon">
             <img src="https://cdn.simpleicons.org/wikipedia/000000"
-                 alt="Logo de Wikipedia">
+                 alt="Logo de Wikipedia" width="36" height="36"
+                 loading="lazy" decoding="async" data-fallback="Wikipedia">
           </div>
           <strong>Wikipedia</strong>
           <small>Enciclopedia digital</small>
@@ -782,7 +831,8 @@
            target="_blank" rel="noopener noreferrer">
           <div class="brand-icon">
             <img src="https://cdn.simpleicons.org/youtube/FF0033"
-                 alt="Logo de YouTube">
+                 alt="Logo de YouTube" width="36" height="36"
+                 loading="lazy" decoding="async" data-fallback="YouTube">
           </div>
           <strong>YouTube</strong>
           <small>Videos y contenido</small>
@@ -793,7 +843,8 @@
            target="_blank" rel="noopener noreferrer">
           <div class="brand-icon">
             <img src="https://cdn.simpleicons.org/github/181717"
-                 alt="Logo de GitHub">
+                 alt="Logo de GitHub" width="36" height="36"
+                 loading="lazy" decoding="async" data-fallback="GitHub">
           </div>
           <strong>GitHub</strong>
           <small>Desarrollo de software</small>
@@ -805,7 +856,8 @@
           <div class="brand-icon" aria-label="Logotipo de Canva">
             <img
               src="https://static.canva.com/web/images/8439b51bb7a19f6e65ce1064bc37c197.svg"
-              alt="Logo de Canva"
+              alt="Logo de Canva" width="36" height="36"
+              loading="lazy" decoding="async" data-fallback="Canva"
               onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
             <span class="canva-fallback" aria-hidden="true">Canva</span>
           </div>
@@ -830,7 +882,9 @@
           <div class="media-box">
             <img id="imagenAleatoria"
                  src="https://picsum.photos/seed/proyecto010/800/450"
-                 alt="Imagen tecnológica aleatoria">
+                 alt="Imagen tecnológica aleatoria"
+                 width="800" height="450" loading="lazy" decoding="async"
+                 data-fallback="Imagen tecnológica">
             <div class="media-caption">
               🖼️ Galería de imágenes aleatorias
             </div>
@@ -864,12 +918,16 @@
         <div class="inputs">
           <div class="field">
             <label for="num1">PRIMER NÚMERO</label>
-            <input type="number" id="num1" placeholder="Ej. 25" step="any">
+            <input type="text" id="num1" placeholder="Ej. 25 o 2,5"
+                   inputmode="decimal" autocomplete="off"
+                   aria-describedby="mensajeResultado">
           </div>
 
           <div class="field">
             <label for="num2">SEGUNDO NÚMERO</label>
-            <input type="number" id="num2" placeholder="Ej. 5" step="any">
+            <input type="text" id="num2" placeholder="Ej. 5 o 1.234,56"
+                   inputmode="decimal" autocomplete="off"
+                   aria-describedby="mensajeResultado">
           </div>
         </div>
 
@@ -919,7 +977,9 @@
           <div class="event-image">
             <img
               src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=85"
-              alt="Evento tecnológico con asistentes en una conferencia">
+              alt="Evento tecnológico con asistentes en una conferencia"
+              width="1000" height="667" loading="lazy" decoding="async"
+              data-fallback="Evento tecnológico">
           </div>
 
           <div>
@@ -957,6 +1017,99 @@
   </footer>
 
   <script>
+    // ==========================================
+    // 0. UTILIDADES Y RESPALDO DE MEDIOS (v1.1)
+    // ==========================================
+
+    function svgRespaldo(etiqueta, ancho = 800, alto = 450) {
+      const esIcono = ancho <= 100;
+      const texto = String(etiqueta || "Recurso").slice(0, 28);
+      const tamano = esIcono ? 9 : 28;
+      const subtitulo = esIcono ? "" :
+        `<text x="50%" y="62%" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#6f9299">Recurso no disponible</text>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}" viewBox="0 0 ${ancho} ${alto}">
+        <rect width="${ancho}" height="${alto}" rx="${esIcono ? 8 : 0}" fill="#e6f6f7"/>
+        <text x="50%" y="${esIcono ? "55%" : "45%"}" text-anchor="middle" font-family="Arial, sans-serif" font-size="${tamano}" font-weight="700" fill="#3d737d">${texto}</text>
+        ${subtitulo}
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function mostrarAvisoMedio(contenedor, mensaje, alReintentar) {
+      if (!contenedor) return;
+      let aviso = contenedor.querySelector(".media-error");
+
+      if (!aviso) {
+        aviso = document.createElement("div");
+        aviso.className = "media-error";
+        const caption = contenedor.querySelector(".media-caption");
+        contenedor.insertBefore(aviso, caption || null);
+      }
+
+      aviso.replaceChildren();
+      const titulo = document.createElement("strong");
+      titulo.textContent = "Contenido no disponible";
+      const detalle = document.createElement("span");
+      detalle.textContent = mensaje;
+      aviso.append(titulo, detalle);
+
+      if (typeof alReintentar === "function") {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "media-retry";
+        boton.textContent = "Reintentar";
+        boton.addEventListener("click", () => {
+          aviso.remove();
+          alReintentar();
+        });
+        aviso.appendChild(boton);
+      }
+    }
+
+    function protegerImagen(img) {
+      if (!img) return;
+      const aplicarRespaldo = () => {
+        if (img.dataset.respaldoAplicado === "1") return;
+        img.dataset.respaldoAplicado = "1";
+        const ancho = Number(img.getAttribute("width")) || 800;
+        const alto = Number(img.getAttribute("height")) || 450;
+        img.src = svgRespaldo(img.dataset.fallback || img.alt, ancho, alto);
+        img.classList.add("img-fallback");
+      };
+
+      img.addEventListener("error", aplicarRespaldo);
+      if (img.complete && img.naturalWidth === 0) aplicarRespaldo();
+    }
+
+    function protegerVideo(video) {
+      if (!video) return;
+      const fuente = video.querySelector("source");
+      let avisoMostrado = false;
+
+      const mostrarError = () => {
+        if (avisoMostrado) return;
+        avisoMostrado = true;
+        video.classList.add("is-failed");
+        mostrarAvisoMedio(
+          video.closest(".media-box"),
+          "El video no pudo cargarse. Revisa la conexión o intenta de nuevo.",
+          () => {
+            avisoMostrado = false;
+            video.classList.remove("is-failed");
+            video.load();
+          }
+        );
+      };
+
+      video.addEventListener("error", mostrarError);
+      if (fuente) fuente.addEventListener("error", mostrarError);
+    }
+
+    function configurarMediosSeguros() {
+      document.querySelectorAll("img[data-fallback]").forEach(protegerImagen);
+      document.querySelectorAll("video").forEach(protegerVideo);
+    }
+
     // ==========================================
     // 1. SELECCIÓN ALEATORIA DE IMÁGENES Y VIDEOS
     // ==========================================
@@ -1001,6 +1154,9 @@
     video.querySelector("source").src = videoNuevo;
     video.load();
 
+    // v1.1: activa respaldos después de asignar los recursos aleatorios
+    configurarMediosSeguros();
+
     // ==========================================
     // 2. CALCULADORA MATEMÁTICA
     // ==========================================
@@ -1024,12 +1180,25 @@
       });
     });
 
+    // v1.1: acepta coma decimal (2,5) y formato es-EC (1.234,56)
+    function normalizarNumero(valor) {
+      let limpio = String(valor).trim().replace(/\s/g, "");
+
+      if (!limpio) return NaN;
+      if (limpio.includes(",")) {
+        limpio = limpio.replace(/\./g, "").replace(",", ".");
+      }
+
+      if (!/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(limpio)) return NaN;
+      return Number(limpio);
+    }
+
     function calcular() {
       const entrada1 = document.getElementById("num1").value.trim();
       const entrada2 = document.getElementById("num2").value.trim();
 
-      const n1 = Number(entrada1);
-      const n2 = Number(entrada2);
+      const n1 = normalizarNumero(entrada1);
+      const n2 = normalizarNumero(entrada2);
 
       cajaResultado.classList.add("show");
       valorResultado.classList.remove("error");
@@ -1088,10 +1257,11 @@
         return;
       }
 
-      const resultadoFinal = Number(resultado.toPrecision(12));
+      let resultadoFinal = Number(resultado.toPrecision(12));
+      if (Object.is(resultadoFinal, -0)) resultadoFinal = 0;
 
       mensajeResultado.textContent =
-        nombre + ": " + n1 + " " + simbolo + " " + n2;
+        nombre + ": " + n1.toLocaleString("es-EC") + " " + simbolo + " " + n2.toLocaleString("es-EC");
 
       valorResultado.textContent = resultadoFinal.toLocaleString("es-EC", {
         maximumFractionDigits: 10
@@ -1109,6 +1279,11 @@
     document.querySelectorAll(".field input").forEach(input => {
       input.addEventListener("keydown", event => {
         if (event.key === "Enter") calcular();
+      });
+
+      // v1.1: limita entradas desproporcionadas sin romper decimales o signos
+      input.addEventListener("input", () => {
+        if (input.value.length > 24) input.value = input.value.slice(0, 24);
       });
     });
   </script>
